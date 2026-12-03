@@ -1,6 +1,6 @@
 # Laravel Rust framework feedback
 
-The application pins `laravel-rust` 0.1.2. The findings below come from the documentation and source at that tag. They describe framework behavior and the resulting application design.
+The application now pins `laravel-rust` 0.1.5. The findings below were first documented against the documentation and source at tag 0.1.2. They describe behavior at that tag and the resulting application design.
 
 ## Soft deletes and route binding
 
