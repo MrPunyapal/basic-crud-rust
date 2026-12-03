@@ -39,6 +39,23 @@ Open [http://127.0.0.1:8000/posts](http://127.0.0.1:8000/posts). The environment
 
 The web routes allow anonymous editing, as in the PHP example. Keep a shared deployment behind a trusted access gateway or private network. Use TLS, set `APP_ENV=production` and `APP_DEBUG=false`, and back up the SQLite database and public upload directory together. The API uses a separate bearer guard.
 
+### Optional Laravel Auditor
+
+Laravel Auditor is an optional development dependency. Enable it explicitly to expose the read-only audit commands; the default and release builds leave the Auditor feature disabled.
+
+```sh
+cargo run --locked --features auditor -- list
+cargo run --locked --features auditor -- auditor:context --routes --source-root . --manifest-path Cargo.toml
+```
+
+Run the same application without the feature for the production build:
+
+```sh
+cargo build --release --locked
+```
+
+See the [Laravel Auditor Rust guide](https://github.com/MrPunyapal/laravel-auditor/tree/main/packages/rust) for supported collectors and evidence limits.
+
 ### API access
 
 ```sh
