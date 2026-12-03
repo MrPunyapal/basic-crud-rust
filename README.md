@@ -6,7 +6,7 @@ A server-rendered port of [Basic CRUD for Laravel PHP](https://github.com/MrPuny
 
 ## Prerequisites
 
-- [Rustup](https://rustup.rs/) and Git. The repository pins Rust 1.100.1. The application and Laravel Rust 0.1.2 declare Rust 1.99 as their minimum.
+- [Rustup](https://rustup.rs/) and Git. The repository pins Rust 1.100.1. The application and Laravel Rust 0.1.5 declare Rust 1.99 as their minimum.
 - Node.js 22.12 or newer. CI uses Node.js 24.
 - On Windows, install Visual Studio Build Tools with the **Desktop development with C++** workload and a Windows SDK. Use the native MSVC Rust target.
 - On Linux, install a C compiler and linker (for example, `build-essential` on Debian/Ubuntu). On macOS, run `xcode-select --install`.
