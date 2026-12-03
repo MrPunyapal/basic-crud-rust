@@ -3,7 +3,12 @@ use laravel::foundation::ApplicationBuilder;
 use laravel::http::middleware::LimitUploads;
 
 pub fn configure() -> ApplicationBuilder {
-    Application::configure()
+    let builder = Application::configure();
+    #[cfg(feature = "auditor")]
+    let builder = builder.with_providers(|providers| {
+        providers.add(laravel_auditor::AuditorServiceProvider);
+    });
+    builder
         .with_migrations(laravel::db::migrations!("database/migrations"))
         .with_middleware(|middleware, _| {
             middleware.append(LimitUploads::megabytes(6));
